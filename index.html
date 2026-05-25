@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Persistent Agent Teams: The Infrastructure Behind AI That Actually Works</title>
+  <meta name="description" content="A visually strong article about the trust, coordination, and memory layers required to build persistent AI operating teams for real businesses." />
+  <style>
+    :root{
+      --black:#000;
+      --ink:#1d1d1f;
+      --muted:rgba(0,0,0,.62);
+      --soft:#f5f5f7;
+      --line:rgba(0,0,0,.10);
+      --blue:#0071e3;
+      --blue-dark:#0066cc;
+      --blue-light:#2997ff;
+      --white:#fff;
+      --dark-card:#161617;
+      --dark-card-2:#242426;
+      --radius:28px;
+      --max:1120px;
+      --reading:760px;
+      --shadow:rgba(0,0,0,.22) 3px 5px 30px 0;
+      --font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+      --mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;background:var(--black)}
+    body{margin:0;font-family:var(--font);color:var(--ink);background:var(--soft);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    a{color:inherit;text-decoration:none}
+    .nav{position:fixed;inset:0 0 auto 0;height:48px;z-index:100;background:rgba(0,0,0,.82);backdrop-filter:saturate(180%) blur(20px);display:flex;justify-content:center;border-bottom:1px solid rgba(255,255,255,.08)}
+    .nav-inner{width:min(var(--max),calc(100vw - 32px));display:flex;align-items:center;justify-content:space-between;color:#f5f5f7;font-size:12px;letter-spacing:-.12px}
+    .brand{font-weight:600;opacity:.96}.nav-links{display:flex;gap:28px;opacity:.78}.nav-cta{color:var(--blue-light);font-weight:500}
+    .section{position:relative;padding:116px 24px}.dark{background:#000;color:#fff}.light{background:var(--soft);color:var(--ink)}.white{background:#fff;color:var(--ink)}
+    .wrap{width:min(var(--max),100%);margin:0 auto}.reading{width:min(var(--reading),100%);margin:0 auto}.center{text-align:center}.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}.dark .eyebrow{color:var(--blue-light)}
+    h1,h2,h3,p{margin:0}h1{font-size:clamp(54px,8.4vw,116px);line-height:.92;letter-spacing:-.065em;font-weight:700;text-wrap:balance}h2{font-size:clamp(42px,6vw,82px);line-height:.98;letter-spacing:-.055em;font-weight:700;text-wrap:balance}h3{font-size:clamp(25px,3vw,38px);line-height:1.05;letter-spacing:-.035em;font-weight:650;text-wrap:balance}.lead{font-size:clamp(22px,3vw,34px);line-height:1.16;letter-spacing:-.035em;color:rgba(255,255,255,.82);max-width:860px;margin:28px auto 0;text-wrap:balance}.body{font-size:clamp(18px,2vw,23px);line-height:1.48;letter-spacing:-.028em;color:rgba(0,0,0,.72)}.dark .body{color:rgba(255,255,255,.72)}.small{font-size:15px;line-height:1.5;letter-spacing:-.018em;color:rgba(0,0,0,.58)}.dark .small{color:rgba(255,255,255,.56)}
+    .hero{min-height:100svh;display:grid;place-items:center;padding-top:96px;overflow:hidden}.hero:before{content:"";position:absolute;width:780px;height:780px;border-radius:50%;background:radial-gradient(circle,rgba(0,113,227,.34),rgba(0,113,227,.06) 45%,transparent 68%);filter:blur(10px);top:12%;left:50%;transform:translateX(-50%);opacity:.82}.hero .wrap{position:relative}.hero-card{margin:64px auto 0;width:min(980px,100%);background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.15);border-radius:34px;padding:18px;box-shadow:0 40px 120px rgba(0,0,0,.42)}
+    .operating-system{height:430px;border-radius:24px;background:#050505;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.12)}.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:210px;height:210px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;text-align:center;padding:24px;font-weight:700;letter-spacing:-.035em;font-size:26px;line-height:1.02;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 24px 80px rgba(0,113,227,.36)}.orbit{position:absolute;left:50%;top:50%;width:1px;height:1px}.node{position:absolute;width:150px;min-height:70px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:14px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;text-align:center;backdrop-filter:blur(20px)}.node:nth-child(1){transform:translate(-75px,-205px)}.node:nth-child(2){transform:translate(160px,-102px)}.node:nth-child(3){transform:translate(140px,96px)}.node:nth-child(4){transform:translate(-75px,146px)}.node:nth-child(5){transform:translate(-300px,96px)}.node:nth-child(6){transform:translate(-310px,-102px)}.ring{position:absolute;inset:70px;border-radius:50%;border:1px solid rgba(255,255,255,.12)}.ring.two{inset:115px}.ring.three{inset:160px}
+    .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}.btn{appearance:none;border:0;border-radius:980px;padding:13px 22px;font-size:17px;line-height:1;font-weight:500;letter-spacing:-.02em;display:inline-flex;align-items:center;gap:8px;min-height:44px}.btn.primary{background:var(--blue);color:#fff}.btn.secondary{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.22)}.btn.light-secondary{background:#fff;color:var(--ink);border:1px solid rgba(0,0,0,.08);box-shadow:var(--shadow)}
+    .pullquote{font-size:clamp(34px,5vw,72px);line-height:1.02;letter-spacing:-.055em;font-weight:700;text-align:center;text-wrap:balance}.pullquote span{color:var(--blue-light)}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}.card{background:#fff;border-radius:var(--radius);padding:34px;box-shadow:0 1px 0 rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.04)}.dark-card{background:linear-gradient(180deg,var(--dark-card-2),var(--dark-card));border:1px solid rgba(255,255,255,.1);box-shadow:none}.card h3{margin-bottom:16px}.card .body{font-size:20px}.metric-label{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--blue);font-weight:700;margin-bottom:14px}.dark-card .metric-label{color:var(--blue-light)}
+    .layers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}.layer{min-height:360px;border-radius:30px;padding:30px;background:#fff;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(0,0,0,.05)}.layer-num{font-size:13px;font-weight:700;color:var(--blue);font-family:var(--mono)}.layer h3{font-size:36px}.layer p{margin-top:14px}.layer-visual{height:116px;border-radius:22px;background:#f5f5f7;position:relative;overflow:hidden}.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(0,113,227,.55) 1px,transparent 1px);background-size:18px 18px;mask-image:radial-gradient(circle at center,#000,transparent 70%)}
+    .feature{display:grid;grid-template-columns:.95fr 1.05fr;gap:60px;align-items:center}.feature + .feature{margin-top:110px}.feature-copy .body{margin-top:22px}.feature-list{margin:30px 0 0;padding:0;list-style:none;display:grid;gap:12px}.feature-list li{font-size:17px;line-height:1.35;letter-spacing:-.025em;color:rgba(0,0,0,.7);display:flex;gap:10px}.dark .feature-list li{color:rgba(255,255,255,.76)}.feature-list li:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue);margin-top:8px;flex:0 0 auto}.dark .feature-list li:before{background:var(--blue-light)}.visual-panel{min-height:440px;border-radius:34px;background:#000;color:#fff;padding:28px;position:relative;overflow:hidden;box-shadow:var(--shadow)}.visual-panel.light-panel{background:#fff;color:#000;border:1px solid rgba(0,0,0,.06)}.rail{position:absolute;inset:42px;border-radius:28px;border:1px solid rgba(255,255,255,.14)}.shield{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:180px;height:220px;background:#fff;color:#000;border-radius:90px 90px 34px 34px;display:grid;place-items:center;text-align:center;font-weight:700;font-size:25px;line-height:1.02;letter-spacing:-.04em}.approval{position:absolute;padding:12px 14px;border-radius:980px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);font-size:13px}.approval.a{top:52px;left:44px}.approval.b{bottom:58px;right:50px}.approval.c{top:68px;right:58px}.approval.d{bottom:72px;left:58px}
+    .mail-visual{display:grid;gap:12px}.mail-item{border-radius:18px;padding:16px;background:#f5f5f7;border:1px solid rgba(0,0,0,.05)}.mail-top{display:flex;justify-content:space-between;font-size:12px;font-family:var(--mono);color:rgba(0,0,0,.5);margin-bottom:8px}.mail-title{font-weight:700;letter-spacing:-.025em}.memory-stack{position:absolute;inset:34px;display:grid;place-items:center}.memory-card{position:absolute;width:78%;min-height:88px;border-radius:22px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);padding:18px}.memory-card:nth-child(1){transform:translateY(-104px) rotate(-2deg)}.memory-card:nth-child(2){transform:translateY(0) rotate(1deg);background:#fff;color:#000}.memory-card:nth-child(3){transform:translateY(104px) rotate(-1deg)}.memory-card b{display:block;font-size:18px;letter-spacing:-.03em;margin-bottom:6px}.memory-card span{font-size:13px;color:inherit;opacity:.64}.architecture{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:34px;overflow:hidden;margin-top:54px}.arch-cell{background:#050505;padding:34px;min-height:310px}.arch-cell h3{font-size:32px;color:#fff}.arch-cell p{margin-top:18px;color:rgba(255,255,255,.62);font-size:18px;line-height:1.43;letter-spacing:-.025em}.arch-cell .metric-label{color:var(--blue-light)}
+    .article-block{padding:96px 0;border-top:1px solid var(--line)}.article-block:first-child{border-top:0}.article-block h2{font-size:clamp(38px,5vw,64px);margin-bottom:26px}.article-block .body + .body{margin-top:20px}.source-card{margin-top:34px;background:#fff;border-radius:24px;padding:24px;border:1px solid rgba(0,0,0,.06);display:grid;gap:14px}.source-card a{color:var(--blue-dark);font-weight:600}.tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.tag{font-size:13px;border-radius:980px;background:#f5f5f7;color:rgba(0,0,0,.62);padding:7px 11px;font-weight:600;letter-spacing:-.015em}.final{min-height:82svh;display:grid;place-items:center}.final h2{max-width:900px;margin:auto}.footer{padding:44px 24px;background:#000;color:rgba(255,255,255,.5);font-size:13px;line-height:1.45}.footer a{color:rgba(255,255,255,.8)}
+    @media (max-width:860px){.nav-links{display:none}.section{padding:88px 18px}.hero{padding-top:78px}.hero-card{margin-top:42px}.operating-system{height:520px}.core{width:160px;height:160px;font-size:21px}.node{width:132px}.node:nth-child(1){transform:translate(-66px,-235px)}.node:nth-child(2){transform:translate(88px,-142px)}.node:nth-child(3){transform:translate(72px,104px)}.node:nth-child(4){transform:translate(-66px,166px)}.node:nth-child(5){transform:translate(-204px,104px)}.node:nth-child(6){transform:translate(-218px,-142px)}.two-col,.feature,.layers,.architecture{grid-template-columns:1fr}.feature{gap:34px}.feature + .feature{margin-top:70px}.visual-panel{min-height:380px}.arch-cell{min-height:auto}.pullquote{text-align:left}.center .pullquote{text-align:center}}
+    @media (prefers-reduced-motion:no-preference){.node{animation:float 7s ease-in-out infinite}.node:nth-child(2n){animation-delay:-2s}.node:nth-child(3n){animation-delay:-4s}@keyframes float{0%,100%{margin-top:0}50%{margin-top:-10px}}.memory-card{animation:breath 8s ease-in-out infinite}.memory-card:nth-child(2){animation-delay:-2s}.memory-card:nth-child(3){animation-delay:-4s}@keyframes breath{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}}
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Article navigation"><div class="nav-inner"><a class="brand" href="#top">Agent Team Infrastructure</a><div class="nav-links"><a href="#trust">Trust</a><a href="#coordination">Coordination</a><a href="#memory">Memory</a><a href="#blueprint">Blueprint</a></div><a class="nav-cta" href="#cta">Build the team</a></div></nav>
+
+  <main id="top">
+    <section class="section dark hero">
+      <div class="wrap center">
+        <div class="eyebrow">Persistent agent teams</div>
+        <h1>Not a chatbot.<br>An operating team.</h1>
+        <p class="lead">The next AI advantage is a private team of agents that remembers your business, coordinates across workflows, and acts inside clear boundaries.</p>
+        <div class="cta-row"><a class="btn primary" href="#blueprint">See the blueprint</a><a class="btn secondary" href="#trust">Why trust matters</a></div>
+        <div class="hero-card" aria-label="AI operating team visual">
+          <div class="operating-system">
+            <div class="ring"></div><div class="ring two"></div><div class="ring three"></div>
+            <div class="core">Your AI<br>Operating<br>Team</div>
+            <div class="orbit"><div class="node">Research Agent</div><div class="node">Sales Follow-up</div><div class="node">Content Agent</div><div class="node">Operations Agent</div><div class="node">Client Success</div><div class="node">Executive Briefing</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white">
+      <div class="reading center">
+        <p class="pullquote">AI that forgets is not a business system. <span>AI that remembers becomes leverage.</span></p>
+      </div>
+    </section>
+
+    <section class="section light">
+      <div class="wrap">
+        <div class="two-col">
+          <div class="card"><div class="metric-label">The old model</div><h3>Chatbots wait for instructions.</h3><p class="body">They answer questions, forget context, and leave you doing the management: repeating yourself, forwarding updates, and checking whether anything actually happened.</p></div>
+          <div class="card"><div class="metric-label">The new model</div><h3>Agent teams keep work moving.</h3><p class="body">They remember decisions, hand work to each other, flag blockers, and safely prepare actions inside the workflows your business already uses.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="blueprint" class="section dark">
+      <div class="wrap center">
+        <div class="eyebrow">The architecture</div>
+        <h2>Every serious agent team needs three layers.</h2>
+        <p class="lead">Trust. Coordination. Memory. Without these, agents are novelty. With them, they become operational capacity.</p>
+        <div class="architecture">
+          <div class="arch-cell"><div class="metric-label">01 / Control</div><h3>Trust Layer</h3><p>Permissions, approvals, blocks, and receipts so agents can work without becoming reckless.</p></div>
+          <div class="arch-cell"><div class="metric-label">02 / Teamwork</div><h3>Coordination Layer</h3><p>Inboxes, handoffs, ownership, and searchable threads so multiple agents can operate as one team.</p></div>
+          <div class="arch-cell"><div class="metric-label">03 / Context</div><h3>Memory Layer</h3><p>Durable knowledge about clients, offers, decisions, preferences, processes, and prior work.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trust" class="section white">
+      <div class="wrap feature">
+        <div class="feature-copy"><div class="eyebrow">Trust layer</div><h2>Powerful enough to work. Controlled enough to trust.</h2><p class="body">The signal from HOL Guard is clear: as agents gain tool access, security moves from an afterthought to the core of the product. Before an agent touches files, apps, networks, or business data, it needs policy.</p><ul class="feature-list"><li>Scoped access to tools and sensitive data.</li><li>Human approval for risky or irreversible actions.</li><li>Receipts for what was allowed, blocked, and changed.</li><li>Different protection levels for different workflows.</li></ul></div>
+        <div class="visual-panel"><div class="rail"></div><div class="shield">Permissions<br>Approvals<br>Receipts</div><div class="approval a">Approve before send</div><div class="approval b">Log every action</div><div class="approval c">Block exfiltration</div><div class="approval d">Scope tool access</div></div>
+      </div>
+    </section>
+
+    <section id="coordination" class="section light">
+      <div class="wrap feature">
+        <div class="visual-panel light-panel"><div class="mail-visual"><div class="mail-item"><div class="mail-top"><span>Research → Sales</span><span>09:12</span></div><div class="mail-title">Lead brief ready for follow-up</div></div><div class="mail-item"><div class="mail-top"><span>Operations → Human</span><span>10:04</span></div><div class="mail-title">Approval needed before client update</div></div><div class="mail-item"><div class="mail-top"><span>Content → Executive Briefing</span><span>12:30</span></div><div class="mail-title">Campaign draft prepared from market signals</div></div><div class="mail-item"><div class="mail-top"><span>Client Success → Research</span><span>15:48</span></div><div class="mail-title">Find comparable examples for proposal</div></div></div></div>
+        <div class="feature-copy"><div class="eyebrow">Coordination layer</div><h2>Not one bot. A coordinated team.</h2><p class="body">MCP Agent Mail shows what agent teams need once work becomes parallel: identities, inboxes, handoffs, acknowledgments, ownership, and searchable history.</p><ul class="feature-list"><li>Agents can brief each other without human relay.</li><li>Work can be assigned, claimed, handed off, and escalated.</li><li>Important context stays outside fragile chat windows.</li><li>Humans can supervise the system without micromanaging it.</li></ul></div>
+      </div>
+    </section>
+
+    <section id="memory" class="section dark">
+      <div class="wrap feature">
+        <div class="feature-copy"><div class="eyebrow">Memory layer</div><h2>The difference is memory.</h2><p class="body">The signal from LLM Memory API is that memory is now infrastructure. Persistent agents need to remember what was decided, what each client cares about, what tone to use, what systems exist, and what should not be repeated.</p><ul class="feature-list"><li>Client memory: commitments, preferences, deliverables.</li><li>Business memory: offers, policies, pricing, workflows.</li><li>Agent memory: role-specific learning that improves over time.</li><li>Separate realms for clients, teams, and business lines.</li></ul></div>
+        <div class="visual-panel"><div class="memory-stack"><div class="memory-card"><b>Decision memory</b><span>What did we agree to last time?</span></div><div class="memory-card"><b>Client memory</b><span>How should this client be handled?</span></div><div class="memory-card"><b>Business memory</b><span>What does this company know now?</span></div></div></div>
+      </div>
+    </section>
+
+    <section class="section white">
+      <div class="reading">
+        <div class="article-block"><h2>The hidden problem with most AI adoption.</h2><p class="body">Most companies are buying interfaces when they need infrastructure. A chat window can be helpful, but it does not create continuity. It does not know who owns what. It does not enforce boundaries. It does not keep a useful record of decisions, handoffs, and approvals.</p><p class="body">A persistent agent team changes the frame. Each agent has a job description, a memory, a communication channel, and a permission model. The business gets more than answers. It gets a new layer of operational capacity.</p></div>
+        <div class="article-block"><h2>Why this matters for small and mid-sized businesses.</h2><p class="body">SMBs do not need another dashboard to manage. They need fewer dropped balls, faster follow-up, better client memory, and a way to multiply a small team’s attention without adding chaos.</p><p class="body">The first wins are usually not exotic. They are repeated workflows: research, lead briefing, client follow-up, proposal prep, recurring reports, content drafts, meeting summaries, task routing, and executive briefings.</p></div>
+        <div class="article-block"><h2>The practical offer.</h2><p class="body">Start by mapping the work that repeats and leaks attention. Design the first agent team around that work. Give it memory. Give it safe tool access. Give it a way to coordinate. Give the human a clear approval and oversight surface.</p><p class="body">That is how AI moves from occasional assistant to persistent business infrastructure.</p><div class="source-card"><div class="metric-label">Research basis</div><p class="small">This article synthesizes signals from HOL Guard, MCP Agent Mail Rust, and LLM Memory API — three emerging infrastructure patterns around safe tool use, multi-agent coordination, and durable memory.</p><p class="small"><a href="https://github.com/hashgraph-online/hol-guard">HOL Guard</a> · <a href="https://github.com/Dicklesworthstone/mcp_agent_mail_rust">MCP Agent Mail Rust</a> · <a href="https://github.com/jeffdafoe/llm-memory-api">LLM Memory API</a></p></div></div>
+      </div>
+    </section>
+
+    <section id="cta" class="section dark final">
+      <div class="wrap center"><div class="eyebrow">Client-facing positioning</div><h2>We build private AI teams with memory, coordination, approvals, and audit trails.</h2><p class="lead">Not generic prompts. Not a chatbot wrapper. A practical operating layer around the work your business repeats.</p><div class="cta-row"><a class="btn primary" href="mailto:jason@meta57.xyz?subject=Agent%20Team%20Blueprint%20Session">Book an Agent Team Blueprint Session</a><a class="btn secondary" href="#top">Back to top</a></div></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap">Draft article for Alacrity / client-facing agent-team positioning. Visual direction: Apple-style cinematic rhythm, high contrast, restrained blue interaction accent. Sources linked above.</div></footer>
+</body>
+</html>
